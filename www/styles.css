@@ -1,0 +1,178 @@
+/* ============================================================
+   JOGO DA MEMÓRIA — estilos
+============================================================ */
+*{ margin:0; padding:0; box-sizing:border-box; }
+
+:root{
+  --azul-noite:#071226; --azul-gelo:#9fdcff; --ciano:#36c7ff; --rosa:#ff5ea8; --ouro:#ffd166;
+  --vidro:rgba(13,32,64,.62); --borda-vidro:rgba(159,220,255,.28);
+}
+html,body{ height:100%; }
+body{
+  font-family:'Segoe UI', system-ui, -apple-system, sans-serif; color:#eaf6ff;
+  background:
+    radial-gradient(1200px 600px at 70% -10%, rgba(54,199,255,.20), transparent 60%),
+    radial-gradient(900px 500px at 10% 110%, rgba(124,77,255,.22), transparent 60%),
+    linear-gradient(180deg, #04101f 0%, #071226 45%, #0b1a36 100%);
+  background-attachment:fixed; overflow-x:hidden;
+  padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+}
+#neve{ position:fixed; inset:0; z-index:0; pointer-events:none; }
+
+/* ============== OVERLAYS ============== */
+.overlay{
+  position:fixed; inset:0; z-index:50; display:flex; align-items:center; justify-content:center;
+  background:rgba(3,9,18,.72); backdrop-filter:blur(8px);
+  opacity:0; pointer-events:none; transition:opacity .5s ease;
+}
+.overlay.visivel{ opacity:1; pointer-events:auto; }
+.painel{
+  position:relative; z-index:2; background:var(--vidro); border:1px solid var(--borda-vidro);
+  border-radius:22px; padding:42px 48px; text-align:center;
+  box-shadow:0 0 0 1px rgba(255,255,255,.04) inset, 0 24px 80px rgba(0,0,0,.6), 0 0 60px rgba(54,199,255,.12);
+  backdrop-filter:blur(14px); animation:surge .6s cubic-bezier(.2,1.4,.4,1);
+  max-width:480px; width:calc(100% - 40px);
+}
+@keyframes surge{ from{ transform:scale(.85) translateY(24px); opacity:0; } }
+
+.logo{
+  font-size:46px; line-height:.95; font-weight:800; letter-spacing:.5px; text-transform:uppercase;
+  background:linear-gradient(180deg,#ffffff 20%, var(--azul-gelo) 60%, var(--ciano));
+  -webkit-background-clip:text; background-clip:text; color:transparent;
+  filter:drop-shadow(0 4px 18px rgba(54,199,255,.45));
+}
+.logo span{ font-size:58px; }
+.subtitulo{ margin:14px 0 26px; font-size:13px; letter-spacing:.16em; color:rgba(234,246,255,.65); text-transform:uppercase; }
+
+.campos{ display:grid; gap:14px; margin-bottom:26px; }
+.campos label{ text-align:left; display:grid; gap:6px; }
+.tag-jogador{ font-size:11px; font-weight:700; letter-spacing:.2em; text-transform:uppercase; padding:3px 10px; border-radius:20px; width:fit-content; }
+.tag-jogador.j1{ background:rgba(54,199,255,.18); color:var(--ciano); border:1px solid rgba(54,199,255,.4); }
+.tag-jogador.j2{ background:rgba(255,94,168,.16); color:var(--rosa); border:1px solid rgba(255,94,168,.4); }
+.campos input{
+  background:rgba(4,14,28,.7); border:1px solid var(--borda-vidro); border-radius:12px;
+  padding:13px 16px; font-size:16px; color:#eaf6ff; outline:none; transition:border-color .25s, box-shadow .25s;
+}
+.campos input:focus{ border-color:var(--ciano); box-shadow:0 0 0 3px rgba(54,199,255,.18); }
+.campos input::placeholder{ color:rgba(234,246,255,.3); }
+
+.btn-grande{
+  width:100%; padding:15px 20px; font-size:17px; font-weight:800; letter-spacing:.06em; text-transform:uppercase;
+  color:#04111f; cursor:pointer; border:none; border-radius:14px;
+  background:linear-gradient(135deg, var(--azul-gelo), var(--ciano) 55%, #2fa0ff);
+  box-shadow:0 8px 28px rgba(54,199,255,.4), inset 0 1px 0 rgba(255,255,255,.6);
+  transition:transform .18s, box-shadow .18s, filter .18s;
+}
+.btn-grande:hover{ transform:translateY(-2px); filter:brightness(1.08); box-shadow:0 12px 36px rgba(54,199,255,.55), inset 0 1px 0 rgba(255,255,255,.6); }
+.btn-grande:active{ transform:translateY(1px) scale(.99); }
+.btn-secundario{
+  width:100%; margin-top:10px; padding:11px 16px; cursor:pointer; font-size:13px; font-weight:700;
+  letter-spacing:.08em; text-transform:uppercase; color:rgba(234,246,255,.8);
+  background:rgba(4,14,28,.5); border:1px solid var(--borda-vidro); border-radius:12px;
+  transition:border-color .2s, color .2s, box-shadow .2s;
+}
+.btn-secundario:hover{ border-color:var(--ciano); color:#fff; box-shadow:0 0 18px rgba(54,199,255,.22); }
+.regra{ margin-top:18px; font-size:12.5px; line-height:1.6; color:rgba(234,246,255,.5); }
+
+/* ============== TELA DE TEMAS ============== */
+.painel-temas{ max-width:520px; }
+.temas-grade{ display:grid; grid-template-columns:1fr 1fr; gap:16px; margin:26px 0 8px; }
+.tema-card{
+  display:flex; flex-direction:column; align-items:center; gap:6px; padding:24px 14px; cursor:pointer;
+  border-radius:18px; background:rgba(4,14,28,.5); border:1px solid var(--borda-vidro); color:#eaf6ff;
+  transition:transform .18s, box-shadow .25s, border-color .25s, background .25s;
+}
+.tema-card:hover{ transform:translateY(-4px); }
+.tema-card:active{ transform:translateY(0) scale(.98); }
+.tema-emoji{ font-size:40px; line-height:1; filter:drop-shadow(0 4px 12px rgba(0,0,0,.5)); }
+.tema-nome{ font-size:18px; font-weight:800; letter-spacing:.02em; }
+.tema-desc{ font-size:11px; letter-spacing:.18em; text-transform:uppercase; color:rgba(234,246,255,.5); }
+.tema-card-frozen:hover{ border-color:#36c7ff; box-shadow:0 0 30px rgba(54,199,255,.35); background:rgba(54,199,255,.10); }
+.tema-card-pokemon:hover{ border-color:#ffde00; box-shadow:0 0 30px rgba(238,21,21,.35); background:rgba(238,21,21,.12); }
+.tema-card-pokemon .tema-nome{ color:#ffde00; }
+
+/* ============== JOGO ============== */
+#jogo{ position:relative; z-index:1; min-height:100vh; display:flex; flex-direction:column; align-items:center; padding:22px 18px 40px; gap:22px; }
+#jogo.escondido{ display:none; }
+.placar{ display:grid; grid-template-columns:1fr auto 1fr; align-items:stretch; gap:18px; width:min(960px, 100%); }
+.cartao-jogador{
+  position:relative; background:var(--vidro); border:1px solid var(--borda-vidro); border-radius:18px;
+  padding:14px 20px 18px; backdrop-filter:blur(10px); transition:box-shadow .4s, border-color .4s, transform .4s;
+}
+.cartao-jogador .coroa{ position:absolute; top:-14px; left:50%; transform:translateX(-50%) scale(0); font-size:22px; transition:transform .4s cubic-bezier(.2,1.6,.4,1); filter:drop-shadow(0 2px 8px rgba(255,209,102,.7)); }
+.cartao-jogador.lider .coroa{ transform:translateX(-50%) scale(1); }
+.cartao-jogador .nome{ font-size:17px; font-weight:800; letter-spacing:.04em; margin-bottom:8px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.cartao-jogador.j1 .nome{ color:var(--azul-gelo); }
+.cartao-jogador.j2 .nome{ color:#ffc4dd; }
+.dados{ display:flex; gap:18px; }
+.dado small{ display:block; font-size:10px; letter-spacing:.22em; text-transform:uppercase; color:rgba(234,246,255,.45); }
+.dado b{ font-size:24px; font-weight:800; font-variant-numeric:tabular-nums; }
+.sua-vez{ position:absolute; right:14px; top:14px; font-size:10px; font-weight:800; letter-spacing:.2em; text-transform:uppercase; padding:4px 10px; border-radius:20px; opacity:0; transform:translateY(-4px); transition:.35s; }
+.cartao-jogador.ativo{ transform:translateY(-3px); }
+.cartao-jogador.j1.ativo{ border-color:var(--ciano); box-shadow:0 0 0 1px rgba(54,199,255,.5), 0 0 38px rgba(54,199,255,.35), 0 14px 40px rgba(0,0,0,.45); }
+.cartao-jogador.j2.ativo{ border-color:var(--rosa); box-shadow:0 0 0 1px rgba(255,94,168,.5), 0 0 38px rgba(255,94,168,.32), 0 14px 40px rgba(0,0,0,.45); }
+.cartao-jogador.ativo .sua-vez{ opacity:1; transform:translateY(0); }
+.cartao-jogador.j1 .sua-vez{ background:rgba(54,199,255,.2); color:var(--ciano); }
+.cartao-jogador.j2 .sua-vez{ background:rgba(255,94,168,.18); color:var(--rosa); }
+.centro-placar{ display:flex; flex-direction:column; align-items:center; justify-content:center; gap:8px; padding:0 6px; }
+.titulo-mini{ font-size:11px; letter-spacing:.3em; text-transform:uppercase; color:rgba(234,246,255,.55); white-space:nowrap; }
+.botoes-centro{ display:flex; gap:8px; flex-wrap:wrap; justify-content:center; }
+.btn-mini{ background:rgba(4,14,28,.6); color:rgba(234,246,255,.75); border:1px solid var(--borda-vidro); border-radius:10px; font-size:12px; letter-spacing:.08em; padding:7px 14px; cursor:pointer; transition:.25s; }
+.btn-mini:hover{ border-color:var(--ciano); color:#fff; box-shadow:0 0 18px rgba(54,199,255,.25); }
+.btn-mini.mudo{ opacity:.45; }
+
+.memory-game{ width:min(960px, 100%); display:grid; grid-template-columns:repeat(6, 1fr); gap:14px; perspective:1200px; }
+.memory-card{ position:relative; aspect-ratio:3/4; transform-style:preserve-3d; transition:transform .55s cubic-bezier(.3,1.1,.4,1); cursor:pointer; border-radius:14px; }
+.memory-card:hover:not(.flip){ transform:translateY(-5px) rotateZ(-1deg); }
+.memory-card.flip{ transform:rotateY(180deg); }
+.front-face, .back-face{ position:absolute; inset:0; width:100%; height:100%; object-fit:cover; border-radius:14px; backface-visibility:hidden; -webkit-backface-visibility:hidden; border:2px solid rgba(159,220,255,.25); box-shadow:0 10px 26px rgba(0,0,0,.5); transition:box-shadow .3s, border-color .3s, filter .4s; }
+.memory-card:hover:not(.flip) .back-face{ border-color:var(--azul-gelo); box-shadow:0 14px 34px rgba(0,0,0,.55), 0 0 26px rgba(54,199,255,.35); }
+.front-face{ transform:rotateY(180deg); }
+.memory-card::after{ content:''; position:absolute; inset:0; border-radius:14px; background:linear-gradient(115deg, transparent 30%, rgba(255,255,255,.22) 48%, transparent 62%); background-size:260% 100%; background-position:120% 0; transition:background-position .8s ease; pointer-events:none; backface-visibility:hidden; }
+.memory-card:hover:not(.flip)::after{ background-position:-60% 0; }
+.memory-card.matched{ cursor:default; animation:acertou .7s ease .15s; }
+.memory-card.matched .front-face{ border-color:var(--ouro); box-shadow:0 0 0 1px rgba(255,209,102,.6), 0 0 34px rgba(255,209,102,.5), 0 10px 26px rgba(0,0,0,.5); }
+@keyframes acertou{ 0%{ transform:rotateY(180deg) scale(1); } 40%{ transform:rotateY(180deg) scale(1.10); } 100%{ transform:rotateY(180deg) scale(1); } }
+.memory-card.erro{ animation:treme .45s ease; }
+@keyframes treme{ 0%,100%{ transform:rotateY(180deg) translateX(0); } 25%{ transform:rotateY(180deg) translateX(-7px); } 50%{ transform:rotateY(180deg) translateX(7px); } 75%{ transform:rotateY(180deg) translateX(-4px); } }
+
+/* ============== TELA FINAL ============== */
+#fogos{ position:absolute; inset:0; z-index:1; pointer-events:none; }
+.painel-final .trofeu{ font-size:62px; animation:flutua 2.4s ease-in-out infinite; filter:drop-shadow(0 8px 30px rgba(255,209,102,.6)); }
+@keyframes flutua{ 0%,100%{ transform:translateY(0); } 50%{ transform:translateY(-10px); } }
+#msg-vencedor{ font-size:38px; font-weight:800; margin-top:6px; background:linear-gradient(180deg,#fff, var(--ouro)); -webkit-background-clip:text; background-clip:text; color:transparent; filter:drop-shadow(0 4px 16px rgba(255,209,102,.5)); }
+.detalhe{ margin:8px 0 20px; color:rgba(234,246,255,.7); font-size:15px; }
+.resumo{ display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-bottom:26px; }
+.resumo .bloco{ background:rgba(4,14,28,.6); border:1px solid var(--borda-vidro); border-radius:14px; padding:14px; }
+.resumo .bloco.vencedor{ border-color:var(--ouro); box-shadow:0 0 24px rgba(255,209,102,.25); }
+.resumo .bloco h4{ font-size:14px; margin-bottom:6px; }
+.resumo .bloco p{ font-size:13px; color:rgba(234,246,255,.65); line-height:1.6; }
+
+/* ====================== PALETA POKÉMON ====================== */
+body.tema-pokemon{
+  --azul-gelo:#ffde00; --ciano:#ee1515; --rosa:#3b4cca; --ouro:#ffcb05;
+  --vidro:rgba(36,18,18,.62); --borda-vidro:rgba(255,203,5,.32);
+  background:
+    radial-gradient(1200px 600px at 70% -10%, rgba(238,21,21,.22), transparent 60%),
+    radial-gradient(900px 500px at 10% 110%, rgba(59,76,202,.24), transparent 60%),
+    linear-gradient(180deg, #1c0606 0%, #2a0d0d 45%, #3a1418 100%);
+  background-attachment:fixed;
+}
+body.tema-pokemon .logo{ background:linear-gradient(180deg,#ffffff 18%, var(--azul-gelo) 58%, #ffcb05); -webkit-background-clip:text; background-clip:text; color:transparent; filter:drop-shadow(0 4px 18px rgba(255,203,5,.5)); }
+body.tema-pokemon .cartao-jogador.j2 .nome{ color:#aeb8ff; }
+body.tema-pokemon #msg-vencedor{ background:linear-gradient(180deg,#fff, var(--ouro)); -webkit-background-clip:text; background-clip:text; color:transparent; }
+
+/* ====================== RESPONSIVO ====================== */
+@media (max-width:760px){
+  .placar{ grid-template-columns:1fr 1fr; }
+  .centro-placar{ grid-column:1/-1; order:-1; flex-direction:row; justify-content:space-between; }
+  .memory-game{ grid-template-columns:repeat(4, 1fr); gap:10px; }
+  .painel{ padding:32px 24px; }
+  .logo{ font-size:36px; } .logo span{ font-size:44px; }
+}
+@media (max-width:430px){
+  .memory-game{ grid-template-columns:repeat(3, 1fr); }
+  .dado b{ font-size:19px; }
+  .temas-grade{ grid-template-columns:1fr; }
+}
+@media (prefers-reduced-motion:reduce){ *{ animation-duration:.01s !important; transition-duration:.01s !important; } }

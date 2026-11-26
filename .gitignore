@@ -1,0 +1,16 @@
+# deps
+node_modules/
+
+# Android build
+android/.gradle/
+android/build/
+android/app/build/
+android/capacitor-cordova-android-plugins/build/
+android/local.properties
+*.keystore
+*.jks
+
+# system
+.DS_Store
+Thumbs.db
+*.log

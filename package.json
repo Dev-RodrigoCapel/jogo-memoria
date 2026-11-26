@@ -1,0 +1,18 @@
+{
+  "name": "jogo-memoria",
+  "version": "1.0.0",
+  "description": "Jogo da memória para 2 jogadores — temas Frozen e Pokémon (PWA + Android via Capacitor)",
+  "private": true,
+  "scripts": {
+    "sync": "cap sync android",
+    "add:android": "cap add android",
+    "apk": "cap sync android && cd android && ./gradlew assembleDebug"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^6.2.0"
+  },
+  "dependencies": {
+    "@capacitor/core": "^6.2.0",
+    "@capacitor/android": "^6.2.0"
+  }
+}

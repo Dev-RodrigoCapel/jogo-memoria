@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, user-scalable=no">
+  <meta name="theme-color" content="#071226">
+  <title>Jogo da Memória</title>
+
+  <!-- PWA / iPhone -->
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="icon-180.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Memória">
+  <meta name="mobile-web-app-capable" content="yes">
+
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- neve / partículas animadas -->
+  <canvas id="neve"></canvas>
+
+  <!-- ===== TELA DE TEMAS ===== -->
+  <div id="tela-temas" class="overlay visivel">
+    <div class="painel painel-temas">
+      <h1 class="logo">Jogo da<br><span>Memória</span></h1>
+      <p class="subtitulo">escolha o tema do jogo</p>
+      <div class="temas-grade">
+        <button class="tema-card tema-card-frozen" data-tema="frozen">
+          <span class="tema-emoji">❄</span>
+          <span class="tema-nome">Reino do Gelo</span>
+          <span class="tema-desc">Frozen</span>
+        </button>
+        <button class="tema-card tema-card-pokemon" data-tema="pokemon">
+          <span class="tema-emoji">⚡</span>
+          <span class="tema-nome">Pokémon</span>
+          <span class="tema-desc">1ª Geração</span>
+        </button>
+      </div>
+      <p class="regra">9 pares de cartas · dois jogadores na mesma tela</p>
+    </div>
+  </div>
+
+  <!-- ===== TELA INICIAL ===== -->
+  <div id="tela-inicial" class="overlay">
+    <div class="painel painel-inicio">
+      <h1 class="logo">Jogo da<br><span>Memória</span></h1>
+      <p class="subtitulo">❄ dois jogadores · quem encontra mais pares vence ❄</p>
+
+      <div class="campos">
+        <label>
+          <span class="tag-jogador j1">Jogador 1</span>
+          <input id="nome1" type="text" maxlength="14" placeholder="Digite o nome" autocomplete="off">
+        </label>
+        <label>
+          <span class="tag-jogador j2">Jogador 2</span>
+          <input id="nome2" type="text" maxlength="14" placeholder="Digite o nome" autocomplete="off">
+        </label>
+      </div>
+
+      <button id="btn-iniciar" class="btn-grande">Começar ❄</button>
+      <button id="btn-voltar-tema" class="btn-secundario">← trocar tema</button>
+      <p class="regra">Acertou um par? Continua jogando. Errou? Passa a vez.<br>O tempo de cada jogador conta só na vez dele.</p>
+    </div>
+  </div>
+
+  <!-- ===== JOGO ===== -->
+  <main id="jogo" class="escondido">
+
+    <header class="placar">
+      <div class="cartao-jogador j1" id="painel-j1">
+        <div class="coroa">👑</div>
+        <div class="nome" id="placar-nome1">Jogador 1</div>
+        <div class="dados">
+          <div class="dado"><small>pares</small><b id="pares1">0</b></div>
+          <div class="dado"><small>tempo</small><b id="tempo1">0:00</b></div>
+        </div>
+        <div class="sua-vez">sua vez</div>
+      </div>
+
+      <div class="centro-placar">
+        <div class="titulo-mini">❄ Reino do Gelo ❄</div>
+        <div class="botoes-centro">
+          <button id="btn-reiniciar" class="btn-mini" title="Reiniciar partida">⟲ reiniciar</button>
+          <button id="btn-trocar" class="btn-mini" title="Trocar tema">🎨 tema</button>
+          <button id="btn-som" class="btn-mini" title="Ligar/desligar efeitos">🔊</button>
+          <button id="btn-musica" class="btn-mini" title="Ligar/desligar música de fundo">🎵</button>
+        </div>
+      </div>
+
+      <div class="cartao-jogador j2" id="painel-j2">
+        <div class="coroa">👑</div>
+        <div class="nome" id="placar-nome2">Jogador 2</div>
+        <div class="dados">
+          <div class="dado"><small>pares</small><b id="pares2">0</b></div>
+          <div class="dado"><small>tempo</small><b id="tempo2">0:00</b></div>
+        </div>
+        <div class="sua-vez">sua vez</div>
+      </div>
+    </header>
+
+    <section class="memory-game" id="tabuleiro"><!-- cartas geradas via JS --></section>
+  </main>
+
+  <!-- ===== FIM DE JOGO ===== -->
+  <div id="tela-final" class="overlay">
+    <canvas id="fogos"></canvas>
+    <div class="painel painel-final">
+      <div class="trofeu">🏆</div>
+      <h2 id="msg-vencedor">Vitória!</h2>
+      <p id="msg-detalhe" class="detalhe"></p>
+      <div class="resumo" id="resumo-final"></div>
+      <button id="btn-denovo" class="btn-grande">Jogar de novo ❄</button>
+    </div>
+  </div>
+
+  <script src="scripts.js"></script>
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(()=>{}));
+    }
+  </script>
+</body>
+</html>

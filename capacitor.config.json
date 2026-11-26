@@ -1,0 +1,6 @@
+{
+  "appId": "br.com.dataviewer.jogomemoria",
+  "appName": "Jogo da Memória",
+  "webDir": "www",
+  "android": { "allowMixedContent": true }
+}
